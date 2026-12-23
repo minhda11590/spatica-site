@@ -1,0 +1,98 @@
+:root {
+  color-scheme: light;
+  --navy: #1c234b;
+  --violet: #493ac5;
+  --fresh: #8ff9d1;
+  --slate: #505d7b;
+  --ground: #f3f5fc;
+  --line: #dfe4f3;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--navy);
+  font: 17px/1.6 -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
+}
+a { color: var(--violet); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; border-radius: 6px; }
+
+header, main, footer { max-width: 680px; margin: 0 auto; padding: 0 20px; }
+header { display: flex; align-items: center; gap: 12px; padding-top: 24px; padding-bottom: 20px; }
+.brand { display: flex; align-items: center; gap: 12px; margin-right: auto; color: inherit; font-size: 20px; font-weight: 700; text-decoration: none; }
+.brand img { width: 40px; height: 40px; border-radius: 10px; }
+header nav { display: flex; gap: 20px; }
+header nav a { padding: 10px 0; color: var(--slate); font-size: 16px; font-weight: 600; text-decoration: none; }
+header nav a:hover { color: var(--violet); }
+header nav a[aria-current] { color: var(--navy); box-shadow: 0 2px 0 var(--navy); }
+
+/* The violet card of the app's home page, with Cubie on its lower edge. */
+.hero {
+  position: relative;
+  padding: 32px 28px 40px;
+  border-radius: 28px;
+  background: linear-gradient(140deg, #2b2863, var(--violet));
+  color: #fff;
+}
+h1 { margin: 0 0 12px; font-size: clamp(30px, 7vw, 40px); line-height: 1.12; letter-spacing: -.02em; text-wrap: balance; }
+.hero p { max-width: 44ch; margin: 0 0 24px; }
+.hero a { color: inherit; }
+.hero a.button {
+  display: inline-block;
+  padding: 13px 22px;
+  border-radius: 18px;
+  background: var(--fresh);
+  color: var(--navy);
+  font-weight: 700;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.hero a.button:hover { background: #b5fce1; }
+.hero :focus-visible { outline-color: #fff; }
+.cubie {
+  position: absolute;
+  right: 18px;
+  bottom: -46px;
+  width: 116px;
+  height: 116px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.cubie img { display: block; width: 100%; height: 100%; }
+
+h2 { margin: 48px 0 14px; font-size: 22px; line-height: 1.3; letter-spacing: -.01em; }
+.hero + h2 { margin-top: 60px; }
+.card { border-radius: 24px; background: #fff; }
+details + details { border-top: 1px solid var(--line); }
+summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 17px 22px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+summary::-webkit-details-marker { display: none; }
+summary::after { flex: none; width: 9px; height: 9px; margin: 7px 4px 0 0; border: solid var(--slate); border-width: 0 2.5px 2.5px 0; content: ""; transform: rotate(45deg); }
+details[open] summary::after { margin-top: 12px; transform: rotate(-135deg); }
+details > :not(summary) { margin: 0; padding: 0 22px 18px; color: var(--slate); }
+details > p + p { padding-top: 0; }
+
+.prose h2 { margin: 36px 0 8px; font-size: 20px; }
+.prose p { max-width: 66ch; margin: 0 0 14px; }
+.prose .short { margin-top: 60px; padding: 24px; }
+.prose .short p { margin: 0; }
+.dated { color: #d9d5ff; font-size: 15px; }
+.hero p.dated { margin: 0; }
+
+footer { margin-top: 56px; padding-bottom: 40px; color: var(--slate); font-size: 15px; }
+
+@media (max-width: 440px) {
+  .hero { padding: 28px 22px 56px; }
+  .cubie { width: 104px; height: 104px; right: 12px; }
+}
